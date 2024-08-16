@@ -18,6 +18,8 @@
 
     There are two methods for distributing client certificates: auto encryption and operator. We recommend the auto-encryption method to alleviate the client certificate generation and distribution step for operators. This method uses the Connect CA to generate client certificates, which are automatically distributed to all Consul clients.
 
+    ### Consul server agent auto encrypt TLS configuration
+
     ```
     verify_incoming = true
     verify_outgoing = true
@@ -31,3 +33,19 @@
     ``` 
 
     Notice that in addition to the verify settings, you need to enable `allow_tls`. The verify settings ensure that all communication between servers and clients is verified. When [auto_encrypt](https://developer.hashicorp.com/consul/docs/agent/config/config-files#allow_tls) is enabled, `verify_outgoing` is enabled by default.
+
+    ### Consul client agent auto encrypt TLS configuration
+
+    ```
+    verify_incoming = false
+    verify_outgoing = true
+    verify_server_hostname = true
+    ca_file = "consul-agent-ca.pem"
+    auto_encrypt = {
+      tls = true
+    }
+    ```
+4. Start Consul again
+
+    `systemctl start consul` 
+
