@@ -1,8 +1,9 @@
-# LINKS
+# Setup TLS
 
+## Official docs
 [Official Docs - TLS CA Setup](https://developer.hashicorp.com/consul/tutorials/archive/tls-encryption-secure?utm_source=docs&productSlug=consul&tutorialSlug=security&tutorialSlug=tls-encryption-secure)
 
-# Process description
+## Process description
 1. Create the CA and certificates _**before**_ starting Consul service:
 
     ```consul tls ca create```
