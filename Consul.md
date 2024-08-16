@@ -8,12 +8,15 @@
 
     ```consul tls ca create```
 
+    At this point we created 2 files, a private key file and a PEM file with the certificate chain. This files need to be copied to the other Consul servers. An example scenario is to use SCP for this copy. 
 
 2. Generate server certificates
 
     ```consul tls cert create -server -dc dc1```
 
     In order to authenticate Consul servers, servers are provided with a special certificate - one that contains server.dc1.consul in the Common Name and in the Subject Alternative Name. If you enable [verify_server_hostname](https://developer.hashicorp.com/consul/docs/agent/config/config-files#verify_server_hostname), only agents that provide such certificate are allowed to boot as a server. Without `verify_server_hostname = true` an attacker could compromise a Consul client agent and restart the agent as a server in order to get access to all the data in your datacenter! This is why server certificates are special, and only servers should have them provisioned.
+
+    At this point we can create the server certificates for the other Consul servers and, like before, those files need to be copied their correspondent server. An example scenario is to use SCP for this copy.  
 
 3. Distribute the server certificates
 
